@@ -187,10 +187,7 @@ func (s *ExecutionService) RunWithPermit(ctx context.Context, operation executio
 }
 
 func (s *ExecutionService) ExecuteBatch(ctx context.Context, tasks []execution.Task, run func(context.Context, execution.Task) error) error {
-	go func() {
-		_ = execution.RunTaskBatch(ctx, tasks, run)
-	}()
-	return nil
+	return execution.RunTaskBatch(ctx, tasks, run)
 }
 
 func (s *ExecutionService) stateFor(taskID string) *execution.VersionedState {

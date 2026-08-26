@@ -2,6 +2,7 @@ package execution
 
 import (
 	"context"
+	"errors"
 	"sync"
 )
 
@@ -148,5 +149,13 @@ func RunTaskBatch(ctx context.Context, tasks []Task, run func(context.Context, T
 			}
 		}()
 	}
-	return nil
+	// Wait for every task to finish before returning so callers cannot close
+	// shared resources while submissions are still running in the background.
+	workers.Wait()
+	close(errCh)
+	var errs []error
+	for err := range errCh {
+		errs = append(errs, err)
+	}
+	return errors.Join(errs...)
 }
