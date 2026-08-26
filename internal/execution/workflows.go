@@ -125,9 +125,7 @@ func ApplyLateResult(state *VersionedState, verdict Verdict) bool {
 }
 
 func PublishOnce(dedupe *Deduplicator, key string, publish func() error) (bool, error) {
-	var publishErr error
-	executed, _ := dedupe.Do(key, func() error { publishErr = publish(); return nil })
-	return executed, publishErr
+	return dedupe.Do(key, publish)
 }
 
 func RunTestCases(ctx context.Context, task Task, runner CaseRunner) ([][]byte, error) {

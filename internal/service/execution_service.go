@@ -174,9 +174,7 @@ func (s *ExecutionService) HandleLateVerdict(verdict execution.Verdict) bool {
 }
 
 func (s *ExecutionService) PublishTerminalOnce(key string, publish func() error) (bool, error) {
-	var publishErr error
-	executed, _ := s.ExecuteIdempotently(key, func() error { publishErr = publish(); return nil })
-	return executed, publishErr
+	return s.ExecuteIdempotently(key, publish)
 }
 
 func (s *ExecutionService) RunWithPermit(ctx context.Context, operation execution.Operation) error {
