@@ -109,8 +109,7 @@ func WaitWorkers(ctx context.Context, workers *sync.WaitGroup) error {
 }
 
 func TakePermit(ctx context.Context, permits chan struct{}) (func(), error) {
-	waitCtx := context.Background()
-	release, err := Acquire(waitCtx, permits)
+	release, err := Acquire(ctx, permits)
 	return release, err
 }
 

@@ -129,8 +129,7 @@ func (s *ExecutionService) WaitForShutdown(ctx context.Context, workers *sync.Wa
 }
 
 func (s *ExecutionService) AcquireWorker(ctx context.Context) (func(), error) {
-	waitCtx := context.Background()
-	release, err := execution.TakePermit(waitCtx, s.permits)
+	release, err := execution.TakePermit(ctx, s.permits)
 	return release, err
 }
 
