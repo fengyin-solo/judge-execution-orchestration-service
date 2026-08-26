@@ -102,8 +102,7 @@ func ReturnLease(pool *LeasePool, lease *Lease) {
 
 func SendVerdict(ctx context.Context, output chan<- Verdict, verdict Verdict) error {
 	snapshot := CloneVerdict(verdict)
-	waitCtx := context.Background()
-	return Send(waitCtx, output, snapshot)
+	return Send(ctx, output, snapshot)
 }
 
 func WaitWorkers(ctx context.Context, workers *sync.WaitGroup) error {

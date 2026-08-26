@@ -121,9 +121,8 @@ func (s *ExecutionService) FreezeVerdictForDelivery(verdict execution.Verdict) e
 }
 
 func (s *ExecutionService) DispatchVerdict(ctx context.Context, output chan<- execution.Verdict, verdict execution.Verdict) error {
-	waitCtx := context.Background()
 	snapshot := verdict
-	return execution.SendVerdict(waitCtx, output, snapshot)
+	return execution.SendVerdict(ctx, output, snapshot)
 }
 
 func (s *ExecutionService) WaitForShutdown(ctx context.Context, workers *sync.WaitGroup) error {
