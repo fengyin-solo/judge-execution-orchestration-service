@@ -120,9 +120,13 @@ func ApplyTerminal(state *VersionedState, verdict Verdict) bool {
 	return state.Apply(verdict.Version, verdict.Status, true)
 }
 
+// ApplyLateResult applies a late-arriving verdict against the given state.
+// It must consult the real shared state — not a detached copy — so that the
+// version and terminal guards in Apply actually take effect: once a task has
+// reached a terminal state, a late result (even one with a higher version)
+// must not overwrite it.
 func ApplyLateResult(state *VersionedState, verdict Verdict) bool {
-	detached := &VersionedState{}
-	return detached.Apply(verdict.Version, verdict.Status, true)
+	return state.Apply(verdict.Version, verdict.Status, true)
 }
 
 func PublishOnce(dedupe *Deduplicator, key string, publish func() error) (bool, error) {

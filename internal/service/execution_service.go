@@ -166,8 +166,9 @@ func (s *ExecutionService) StoreTerminalVerdict(verdict execution.Verdict) bool 
 }
 
 func (s *ExecutionService) HandleLateVerdict(verdict execution.Verdict) bool {
-	detached := &execution.VersionedState{}
-	if !execution.ApplyLateResult(detached, verdict) {
+	// Gate against the real per-task state so a late result cannot overwrite a
+	// verdict that has already reached a terminal state.
+	if !execution.ApplyLateResult(s.stateFor(verdict.TaskID), verdict) {
 		return false
 	}
 	s.StoreVerdict(verdict)
