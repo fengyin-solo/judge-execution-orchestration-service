@@ -205,7 +205,14 @@ func Acquire(ctx context.Context, permits chan struct{}) (func(), error) {
 	case permits <- struct{}{}:
 		var once sync.Once
 		return func() {
-			once.Do(func() {})
+			// 无论回调正常返回、返回错误还是 panic，都必须把槽位归还，
+			// 否则容量被永久占用，后续提交将全部卡在等容量。
+			once.Do(func() {
+				select {
+				case <-permits:
+				default:
+				}
+			})
 		}, nil
 	case <-ctx.Done():
 		return nil, ctx.Err()

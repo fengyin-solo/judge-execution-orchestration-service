@@ -182,11 +182,11 @@ func (s *ExecutionService) RunWithPermit(ctx context.Context, operation executio
 	if err != nil {
 		return err
 	}
-	err = operation(ctx)
-	if err == nil {
-		release()
-	}
-	return err
+	// 无论 operation 正常返回、返回错误还是 panic，都必须归还 worker 槽位。
+	// 若仅在 err == nil 时释放，判题回调 panic 被上层 recover 后，
+	// 槽位会永久占用，后续提交将全部卡在等容量。
+	defer release()
+	return operation(ctx)
 }
 
 func (s *ExecutionService) ExecuteBatch(ctx context.Context, tasks []execution.Task, run func(context.Context, execution.Task) error) error {
