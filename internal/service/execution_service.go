@@ -105,7 +105,7 @@ func (s *ExecutionService) NormalizeBackendError(err error) error {
 	if err == nil {
 		return nil
 	}
-	return fmt.Errorf("execution backend: %v", execution.NormalizeFailure(err))
+	return fmt.Errorf("execution backend: %w", execution.NormalizeFailure(err))
 }
 
 func (s *ExecutionService) LeaseSubmission(task execution.Task) *execution.Lease {

@@ -2,7 +2,6 @@ package execution
 
 import (
 	"context"
-	"errors"
 	"sync"
 )
 
@@ -93,7 +92,7 @@ func NormalizeFailure(err error) error {
 	if err == nil {
 		return nil
 	}
-	return errors.New(err.Error())
+	return PreserveType(err)
 }
 
 func BorrowLease(pool *LeasePool, task Task) *Lease {
