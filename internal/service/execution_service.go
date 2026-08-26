@@ -89,11 +89,7 @@ func (s *ExecutionService) BuildExecutionTask(build func(*execution.Task)) (exec
 }
 
 func (s *ExecutionService) WithSandbox(open func() (execution.Resource, error), run func(execution.Resource) error) error {
-	resource, err := open()
-	if err != nil {
-		return err
-	}
-	return run(resource)
+	return execution.UseSandbox(open, run)
 }
 
 func (s *ExecutionService) WithCompiler(open func() (execution.Resource, error), compile func(execution.Resource) error) error {

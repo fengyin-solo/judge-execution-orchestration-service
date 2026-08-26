@@ -73,11 +73,7 @@ func BuildPlan(build func(*Task)) (Task, error) {
 }
 
 func UseSandbox(open func() (Resource, error), run func(Resource) error) error {
-	resource, err := open()
-	if err != nil {
-		return err
-	}
-	return run(resource)
+	return WithResource(open, run)
 }
 
 func UseCompiler(open func() (Resource, error), compile func(Resource) error) error {
