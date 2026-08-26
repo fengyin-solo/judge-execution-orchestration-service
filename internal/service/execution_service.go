@@ -118,7 +118,7 @@ func (s *ExecutionService) FreezeForDispatch(task execution.Task) execution.Task
 
 func (s *ExecutionService) FreezeVerdictForDelivery(verdict execution.Verdict) execution.Verdict {
 	copy := verdict
-	copy.Outputs = verdict.Outputs
+	copy.Outputs = execution.CloneMatrix(verdict.Outputs)
 	return copy
 }
 

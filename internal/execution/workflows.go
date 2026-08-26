@@ -64,9 +64,12 @@ func FreezeArtifact(task Task) []byte {
 	return CloneBytes(task.Source)
 }
 
+// FreezeDeliveredVerdict 制作待投递判题结果的深拷贝快照。
+// 必须深拷贝 Outputs：回执入队后，格式化线程仍可能改写原始 Outputs
+// 的元素或其底层 []byte，浅拷贝会让已排队的回执跟着被篡改。
 func FreezeDeliveredVerdict(verdict Verdict) Verdict {
 	copy := verdict
-	copy.Outputs = verdict.Outputs
+	copy.Outputs = CloneMatrix(verdict.Outputs)
 	return copy
 }
 
