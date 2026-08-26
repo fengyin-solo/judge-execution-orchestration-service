@@ -14,9 +14,7 @@ func RetryArtifact(ctx context.Context, fetch Operation) error {
 }
 
 func RetryImage(ctx context.Context, pull Operation) error {
-	return Retry(context.Background(), 2, IsTemporary, func(context.Context) error {
-		return pull(context.Background())
-	})
+	return Retry(ctx, 2, IsTemporary, pull)
 }
 
 func RetryTask(ctx context.Context, task Task, operation func(context.Context, Task) error) error {

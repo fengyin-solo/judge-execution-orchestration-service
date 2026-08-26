@@ -77,7 +77,7 @@ func (s *ExecutionService) RetryArtifactFetch(ctx context.Context, fetch executi
 }
 
 func (s *ExecutionService) RetryRuntimeImage(ctx context.Context, pull execution.Operation) error {
-	return execution.RetryImage(context.Background(), pull)
+	return execution.RetryImage(ctx, pull)
 }
 
 func (s *ExecutionService) RejectNonTemporary(ctx context.Context, operation execution.Operation) error {
