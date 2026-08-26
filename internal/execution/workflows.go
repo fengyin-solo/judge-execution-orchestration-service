@@ -77,12 +77,7 @@ func UseSandbox(open func() (Resource, error), run func(Resource) error) error {
 }
 
 func UseCompiler(open func() (Resource, error), compile func(Resource) error) error {
-	resource, err := open()
-	if err != nil {
-		return err
-	}
-	defer func() { _ = resource.Close() }()
-	return compile(resource)
+	return WithResource(open, compile)
 }
 
 func SaveResultTransaction(begin func() (Transaction, error), save func(Transaction) error) error {

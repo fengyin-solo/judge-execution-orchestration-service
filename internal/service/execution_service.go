@@ -93,12 +93,7 @@ func (s *ExecutionService) WithSandbox(open func() (execution.Resource, error), 
 }
 
 func (s *ExecutionService) WithCompiler(open func() (execution.Resource, error), compile func(execution.Resource) error) error {
-	resource, err := open()
-	if err != nil {
-		return err
-	}
-	defer func() { _ = resource.Close() }()
-	return compile(resource)
+	return execution.UseCompiler(open, compile)
 }
 
 func (s *ExecutionService) InResultTransaction(begin func() (execution.Transaction, error), save func(execution.Transaction) error) error {
