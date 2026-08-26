@@ -50,13 +50,16 @@ func RunCases(ctx context.Context, inputs [][]byte, runner CaseRunner) ([][]byte
 		wg.Wait()
 		close(results)
 	}()
-	outputs := make([][]byte, 0, len(inputs))
+	// Pre-size by input index so results land in their original positions
+	// regardless of completion order. Goroutines finish out of order, but
+	// each carries its index; writing to that slot preserves input order.
+	outputs := make([][]byte, len(inputs))
 	for result := range results {
 		if result.err != nil {
 			cancel()
 			return nil, result.err
 		}
-		outputs = append(outputs, result.output)
+		outputs[result.index] = result.output
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err

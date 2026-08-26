@@ -41,9 +41,6 @@ func (s *ExecutionService) CompileSubmission(ctx context.Context, task execution
 
 func (s *ExecutionService) ExecuteTestCases(ctx context.Context, task execution.Task, runner execution.CaseRunner) (execution.Verdict, error) {
 	snapshot := execution.CloneTask(task)
-	for left, right := 0, len(snapshot.Inputs)-1; left < right; left, right = left+1, right-1 {
-		snapshot.Inputs[left], snapshot.Inputs[right] = snapshot.Inputs[right], snapshot.Inputs[left]
-	}
 	outputs, err := execution.RunTestCases(ctx, snapshot, runner)
 	if err != nil {
 		return execution.Verdict{}, err
