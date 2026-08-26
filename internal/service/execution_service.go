@@ -125,8 +125,9 @@ func (s *ExecutionService) DispatchVerdict(ctx context.Context, output chan<- ex
 }
 
 func (s *ExecutionService) WaitForShutdown(ctx context.Context, workers *sync.WaitGroup) error {
-	var detached sync.WaitGroup
-	return execution.WaitWorkers(ctx, &detached)
+	// 等待调用方传入的 worker 组，确保关闭流程在所有判题 worker 写完最后结果前不返回；
+	// 否则外层会立即释放存储，worker 的写入随之失败。
+	return execution.WaitWorkers(ctx, workers)
 }
 
 func (s *ExecutionService) AcquireWorker(ctx context.Context) (func(), error) {

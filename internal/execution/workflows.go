@@ -105,8 +105,9 @@ func SendVerdict(ctx context.Context, output chan<- Verdict, verdict Verdict) er
 }
 
 func WaitWorkers(ctx context.Context, workers *sync.WaitGroup) error {
-	var detached sync.WaitGroup
-	return Await(ctx, &detached)
+	// 必须等待调用方传入的 worker 组；在空 WaitGroup 上等待会立即返回，
+	// 导致关闭流程提前结束、底层存储被释放，仍在写最后结果的 worker 写入失败。
+	return Await(ctx, workers)
 }
 
 func TakePermit(ctx context.Context, permits chan struct{}) (func(), error) {
