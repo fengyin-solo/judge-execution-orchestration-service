@@ -48,12 +48,13 @@ func ReadCachedVerdict(cache *VerdictCache, taskID string) (Verdict, bool) {
 	return cache.Load(taskID)
 }
 
+// FreezeDispatchTask returns an independent snapshot of task so that a worker
+// cannot observe mutations the dispatch thread makes to Source/Inputs/Labels
+// while reusing those buffers for the next submission. The slice headers and map
+// pointer in a copied Task still alias the originals, so a deep clone is
+// required here.
 func FreezeDispatchTask(task Task) Task {
-	copy := task
-	copy.Source = task.Source
-	copy.Inputs = task.Inputs
-	copy.Labels = task.Labels
-	return copy
+	return CloneTask(task)
 }
 
 func FreezeSource(task Task) []byte {

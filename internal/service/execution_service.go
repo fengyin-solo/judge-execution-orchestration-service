@@ -113,11 +113,7 @@ func (s *ExecutionService) ReleaseSubmission(lease *execution.Lease) {
 }
 
 func (s *ExecutionService) FreezeForDispatch(task execution.Task) execution.Task {
-	copy := task
-	copy.Source = task.Source
-	copy.Inputs = task.Inputs
-	copy.Labels = task.Labels
-	return copy
+	return execution.CloneTask(task)
 }
 
 func (s *ExecutionService) FreezeVerdictForDelivery(verdict execution.Verdict) execution.Verdict {
