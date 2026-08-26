@@ -2,7 +2,6 @@ package execution
 
 import (
 	"context"
-	"fmt"
 	"sync"
 )
 
@@ -21,8 +20,9 @@ func RetryImage(ctx context.Context, pull Operation) error {
 func RetryTask(ctx context.Context, task Task, operation func(context.Context, Task) error) error {
 	stable := CloneTask(task)
 	return Retry(ctx, 3, IsTemporary, func(callCtx context.Context) error {
+		// 重试必须复用原提交标识：仅推进 Attempt 计数，不得改写 ID，
+		// 否则后端按 ID 去重时会将各轮重试视为不同任务，导致副作用重复执行。
 		stable.Attempt++
-		stable.ID = fmt.Sprintf("%s-attempt-%d", task.ID, stable.Attempt)
 		return operation(callCtx, stable)
 	})
 }

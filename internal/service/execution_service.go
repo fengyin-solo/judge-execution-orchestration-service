@@ -2,7 +2,6 @@ package service
 
 import (
 	"context"
-	"fmt"
 	"sync"
 
 	"onlinejudge/internal/execution"
@@ -148,7 +147,8 @@ func (s *ExecutionService) ExecuteIdempotently(key string, operation func() erro
 
 func (s *ExecutionService) RetrySubmission(ctx context.Context, task execution.Task, operation func(context.Context, execution.Task) error) error {
 	return execution.RetryTask(ctx, task, func(callCtx context.Context, attempt execution.Task) error {
-		attempt.ID = fmt.Sprintf("%s-service-%d", attempt.ID, attempt.Attempt)
+		// 重试必须沿用原提交标识：此处不得改写 attempt.ID，否则后端按 ID
+		// 去重时会把同一提交的各轮重试当作不同任务，导致副作用执行两次。
 		return operation(callCtx, attempt)
 	})
 }
