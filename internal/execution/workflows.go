@@ -56,7 +56,7 @@ func FreezeSource(task Task) []byte {
 	if task.Source == nil {
 		return nil
 	}
-	return task.Source
+	return CloneBytes(task.Source)
 }
 
 func FreezeInputs(task Task) [][]byte {

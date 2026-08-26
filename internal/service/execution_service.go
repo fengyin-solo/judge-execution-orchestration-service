@@ -150,10 +150,7 @@ func (s *ExecutionService) RetrySubmission(ctx context.Context, task execution.T
 }
 
 func (s *ExecutionService) ExecuteSourceSnapshot(ctx context.Context, task execution.Task, runner execution.CaseRunner) ([]byte, error) {
-	if task.Source == nil {
-		return runner(ctx, nil)
-	}
-	return runner(ctx, task.Source)
+	return runner(ctx, execution.FreezeSource(task))
 }
 
 func (s *ExecutionService) DeliverArtifactSnapshot(ctx context.Context, task execution.Task, deliver func(context.Context, []byte) error) error {
