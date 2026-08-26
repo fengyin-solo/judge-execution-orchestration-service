@@ -69,9 +69,6 @@ func (s *ExecutionService) LoadVerdict(taskID string) (execution.Verdict, bool) 
 }
 
 func (s *ExecutionService) PersistVerdict(ctx context.Context, save, publish execution.Operation) error {
-	if err := publish(ctx); err != nil {
-		return err
-	}
 	return execution.SaveThenPublish(ctx, save, publish)
 }
 

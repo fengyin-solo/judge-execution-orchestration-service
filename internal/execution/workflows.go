@@ -85,13 +85,13 @@ func SaveResultTransaction(begin func() (Transaction, error), save func(Transact
 }
 
 func SaveThenPublish(ctx context.Context, save, publish Operation) error {
-	if err := publish(ctx); err != nil {
+	if err := save(ctx); err != nil {
 		return err
 	}
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	return save(ctx)
+	return publish(ctx)
 }
 
 func NormalizeFailure(err error) error {
