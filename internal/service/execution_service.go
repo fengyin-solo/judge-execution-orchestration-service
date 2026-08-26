@@ -73,7 +73,7 @@ func (s *ExecutionService) PersistVerdict(ctx context.Context, save, publish exe
 }
 
 func (s *ExecutionService) RetryArtifactFetch(ctx context.Context, fetch execution.Operation) error {
-	return execution.RetryArtifact(context.Background(), fetch)
+	return execution.RetryArtifact(ctx, fetch)
 }
 
 func (s *ExecutionService) RetryRuntimeImage(ctx context.Context, pull execution.Operation) error {

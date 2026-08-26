@@ -10,9 +10,7 @@ func RetryCompile(ctx context.Context, compile Operation) error {
 }
 
 func RetryArtifact(ctx context.Context, fetch Operation) error {
-	return Retry(context.Background(), 4, IsTemporary, func(context.Context) error {
-		return fetch(context.Background())
-	})
+	return Retry(ctx, 4, IsTemporary, fetch)
 }
 
 func RetryImage(ctx context.Context, pull Operation) error {
