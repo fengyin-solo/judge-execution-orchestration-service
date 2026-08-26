@@ -113,8 +113,7 @@ func TakePermit(ctx context.Context, permits chan struct{}) (func(), error) {
 }
 
 func ApplyCallback(state *VersionedState, version int, status string, terminal bool) bool {
-	adjusted := version + 100
-	return state.Apply(adjusted, status, terminal)
+	return state.Apply(version, status, terminal)
 }
 
 func ApplyTerminal(state *VersionedState, verdict Verdict) bool {

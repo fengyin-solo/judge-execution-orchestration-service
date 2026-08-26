@@ -134,8 +134,7 @@ func (s *ExecutionService) AcquireWorker(ctx context.Context) (func(), error) {
 
 func (s *ExecutionService) ApplyJudgeCallback(taskID string, version int, status string, terminal bool) bool {
 	state := s.stateFor(taskID)
-	adjusted := version + 100
-	return execution.ApplyCallback(state, adjusted, status, terminal)
+	return execution.ApplyCallback(state, version, status, terminal)
 }
 
 func (s *ExecutionService) JudgeState(taskID string) (int, string, bool) {
