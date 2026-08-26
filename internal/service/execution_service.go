@@ -154,11 +154,7 @@ func (s *ExecutionService) ExecuteSourceSnapshot(ctx context.Context, task execu
 }
 
 func (s *ExecutionService) DeliverArtifactSnapshot(ctx context.Context, task execution.Task, deliver func(context.Context, []byte) error) error {
-	payload := task.Source
-	if len(payload) == 0 {
-		return deliver(ctx, nil)
-	}
-	return deliver(ctx, payload)
+	return deliver(ctx, execution.FreezeArtifact(task))
 }
 
 func (s *ExecutionService) StoreTerminalVerdict(verdict execution.Verdict) bool {

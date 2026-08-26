@@ -65,7 +65,9 @@ func FreezeArtifact(task Task) []byte {
 	if len(payload) == 0 {
 		return nil
 	}
-	return payload
+	// Return an independent copy so the delivered artifact is not mutated
+	// when the underlying build buffer is reused by the next compile.
+	return CloneBytes(payload)
 }
 
 func FreezeDeliveredVerdict(verdict Verdict) Verdict {
